@@ -1,0 +1,90 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Segoe UI, Inter, Arial, sans-serif", "fontSize": "13px", "lineColor": "#64748b", "primaryTextColor": "#0f172a"}, "flowchart": {"nodeSpacing": 36, "rankSpacing": 44, "padding": 16, "curve": "basis"}}}%%
+flowchart TD
+    %% =========================================================
+    %% 1. RUN_CC_BODY — Serial Orchestrator & Cursor Loop
+    %% =========================================================
+    subgraph RUN_CC_BODY ["1. RUN_CC_BODY — Serial Orchestrator & Cursor Loop"]
+        direction TB
+        N1(["<b>ENTRY: RUN_CC_BODY(p_data_ctrl_id)</b><br/>v_cost_type := 'Cargo Cost'"])
+        N2["<b>p_get_ctrl_detail()</b><br/>Fetch v_rpt_period, v_version & date range"]
+        N3["<b>patch_o_itembase(p_data_ctrl_id)</b><br/>Reconcile BGT_LP_I_TARGET vs REV_TARGET<br/>Insert variance → BGT_CONTR_O_ITEMBASE"]
+        N4[("<b>Cursor: BGT_ACCT_ITEM_CUR</b><br/>BGT_CC_I_ACCTITEM_RERUN<br/>WHERE IS_RERUN = 'Y'")]
+        N5{"<b>More ACCT_ITEMs</b><br/>in Cursor?"}
+        N6["<b>generate_ur_adj(...)</b><br/>Args: (p_data_ctrl_id, ACCT_ITEM, 'Cargo Cost')<br/>Merge BGT_UR_O_STDUR + BGT_UR_I_ADJ_CAL<br/>→ BGT_UR_I_ADJ + COMMIT"]
+        N7{"<b>ACCT_ITEM =</b><br/>'CC_COMM_SAF'?"}
+        N8["<b>generate_CC_COMM_SAF(p_data_ctrl_id)</b><br/>Allocate SAF comm. via REV_TARGET & FX rates<br/>→ BGT_CONTR_O_ITEMBASE + COMMIT"]
+        N13(["<b>END RUN_CC_BODY</b>"])
+
+        N1 --> N2 --> N3 --> N4 --> N5
+        N5 -->|No| N13
+        N5 -->|Yes| N6 --> N7
+        N7 -->|Yes| N8
+        N8 -->|Next ACCT_ITEM| N5
+    end
+
+    %% =========================================================
+    %% 2. match_lp_BODY — Parallel Job Dispatcher
+    %% =========================================================
+    subgraph MATCH_LP_BODY ["2. match_lp_BODY — Parallel Job Dispatcher"]
+        direction TB
+        M1["<b>Create Task & Month Chunks</b><br/>DBMS_PARALLEL_EXECUTE.CREATE_TASK('matchlp_task')<br/>Chunk distinct TARGET_MONTH ← BGT_CON_O_REFTARGET"]
+        M2["<b>RUN_TASK (3–4 Parallel Slaves)</b><br/>UI_MAMIS_ENVIR: '(PRD)' = 4 jobs, Others = 3 jobs<br/>Invoke match_lp(..., :START_ID, :END_ID)"]
+        M3{"<b>TASK_STATUS != FINISHED</b><br/>AND l_try < 2?"}
+        M4["<b>Cleanup Task</b><br/>COMMIT & DROP_TASK('matchlp_task')"]
+
+        M1 --> M2 --> M3
+        M3 -->|"Yes (RESUME_TASK)"| M2
+        M3 -->|"No (FINISHED)"| M4
+    end
+
+    %% =========================================================
+    %% 3. match_lp — Parallel Worker (Per TARGET_MONTH)
+    %% =========================================================
+    subgraph MATCH_LP ["3. match_lp — Parallel Worker (Per TARGET_MONTH)"]
+        direction TB
+        W1["<b>Init & Clear Priority Table</b><br/>v_ur_adj_table := 'BGT_UR_I_ADJ'<br/>Delete period/ver/acct_item/month<br/>from BGT_CONTR_M_PRIORITY + COMMIT"]
+        W2[("<b>Stage TMP_BGT_UR_O_STDUR</b><br/>UNION ALL & GROUP BY<br/>BGT_UR_O_STDUR + BGT_UR_I_ADJ")]
+        W3[("<b>Stage TMP_BGT_CONTR_I_LPREV</b><br/>Copy BGT_CONTR_I_LPREV<br/>for p_month_START")]
+        W4["<b>Wildcard Match & Priority Ranking</b><br/>13 NVL(c.dim, lp.dim) = lp.dim joins<br/>RANK() OVER (... ORDER BY PRIORITY) = 1<br/>→ BGT_CONTR_M_PRIORITY + COMMIT"]
+        W5["<b>Rollup OB/IB Costs to Final Base</b><br/>Delete month rows ← BGT_CONTR_O_ITEMBASE + COMMIT<br/>Agg. PRIORITY_RANK = 1, split APPLY_RATE_IB / OB<br/>→ BGT_CONTR_O_ITEMBASE + COMMIT"]
+        W6(["<b>Month Chunk Complete</b>"])
+
+        W1 --> W2
+        W1 --> W3
+        W2 --> W4
+        W3 --> W4
+        W4 --> W5 --> W6
+    end
+
+    %% =========================================================
+    %% Cross-Procedure Connections
+    %% =========================================================
+    N7 -->|"No (Other ACCT_ITEM)"| M1
+    M2 -.->|"Fan-out per TARGET_MONTH"| W1
+    M4 -->|"Next ACCT_ITEM"| N5
+
+    %% =========================================================
+    %% Styling Classes & Subgraph Themes
+    %% =========================================================
+    classDef terminal fill:#0f172a,stroke:#0f172a,color:#f8fafc,font-weight:bold;
+    classDef process fill:#ffffff,stroke:#3b82f6,stroke-width:1.5px,color:#1e293b;
+    classDef dispatch fill:#ffffff,stroke:#7c3aed,stroke-width:1.5px,color:#1e293b;
+    classDef worker fill:#ffffff,stroke:#0d9488,stroke-width:1.5px,color:#1e293b;
+    classDef decision fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f;
+    classDef datastore fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b;
+
+    class N1,N13,W6 terminal;
+    class N2,N3,N6,N8 process;
+    class M1,M2,M4 dispatch;
+    class W1,W4,W5 worker;
+    class N5,N7,M3 decision;
+    class N4,W2,W3 datastore;
+
+    style RUN_CC_BODY fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a;
+    style MATCH_LP_BODY fill:#f5f3ff,stroke:#a78bfa,stroke-width:1.5px,color:#2e1065;
+    style MATCH_LP fill:#f0fdfa,stroke:#5eead4,stroke-width:1.5px,color:#134e4a;
+
+
+    style RUN_CC_BODY fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a;
+    style MATCH_LP_BODY fill:#f5f3ff,stroke:#a78bfa,stroke-width:1.5px,color:#2e1065;
+    style MATCH_LP fill:#f0fdfa,stroke:#5eead4,stroke-width:1.5px,color:#134e4a;
