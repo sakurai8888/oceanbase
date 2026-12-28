@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "drawio": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@drawio/mcp"
+      ],
+      "env": {
+        "DRAWIO_BASE_URL": "https://drawio.example.com/"
+      }
+    }
+  }
+}
