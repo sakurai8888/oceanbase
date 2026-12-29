@@ -1,0 +1,165 @@
+<mxfile host="app.diagrams.net" agent="kimi-code-cli" version="24.0.0" type="device">
+  <diagram name="OceanBase Cluster Architecture" id="ob-cluster-arch">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="clients" value="Client &amp; Access Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#93c5fd;fontColor=#1e3a8a;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="380" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="&lt;b&gt;Applications&lt;/b&gt;&lt;br&gt;JDBC / OBCI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontColor=#1e293b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="85" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="tools" value="&lt;b&gt;Tools&lt;/b&gt;&lt;br&gt;obclient / DBeaver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontColor=#1e293b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="85" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" value="&lt;b&gt;Load Balancer&lt;/b&gt;&lt;br&gt;SLB / HAProxy / F5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#3b82f6;fontColor=#1e293b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="130" y="175" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy1" value="&lt;b&gt;OBProxy #1&lt;/b&gt;&lt;br&gt;ODP — SQL routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;fontColor=#1e293b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="255" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy2" value="&lt;b&gt;OBProxy #2&lt;/b&gt;&lt;br&gt;ODP — SQL routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7c3aed;fontColor=#1e293b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="240" y="255" width="140" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cluster" value="OceanBase Cluster — RootService &amp; Paxos Majority" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#5eead4;fontColor=#134e4a;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="40" width="500" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="rootsvc" value="&lt;b&gt;RootService (RS)&lt;/b&gt;&lt;br&gt;Cluster metadata, load balance,&lt;br&gt;resource management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#78350f;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="625" y="80" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone1" value="Zone 1 — IDC-A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#99f6e4;fontColor=#115e59;verticalAlign=top;align=center;spacingTop=4;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="160" width="150" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="obs1" value="&lt;b&gt;OBServer 1&lt;/b&gt;&lt;br&gt;Tenant units&lt;br&gt;Leader &amp;amp; Follower tablets&lt;br&gt;MEMStore + SSTable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d9488;fontColor=#1e293b;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="495" y="200" width="120" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone2" value="Zone 2 — IDC-B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#99f6e4;fontColor=#115e59;verticalAlign=top;align=center;spacingTop=4;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="160" width="150" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="obs2" value="&lt;b&gt;OBServer 2&lt;/b&gt;&lt;br&gt;Tenant units&lt;br&gt;Leader &amp;amp; Follower tablets&lt;br&gt;MEMStore + SSTable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d9488;fontColor=#1e293b;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="200" width="120" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zone3" value="Zone 3 — IDC-C" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#99f6e4;fontColor=#115e59;verticalAlign=top;align=center;spacingTop=4;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="810" y="160" width="150" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="obs3" value="&lt;b&gt;OBServer 3&lt;/b&gt;&lt;br&gt;Tenant units&lt;br&gt;Leader &amp;amp; Follower tablets&lt;br&gt;MEMStore + SSTable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d9488;fontColor=#1e293b;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="825" y="200" width="120" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="storage" value="Per-OBServer Storage &amp; Logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontColor=#14532d;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="500" width="500" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sst" value="&lt;b&gt;Data Disk&lt;/b&gt;&lt;br&gt;SSTables (LSM-tree)&lt;br&gt;Major / minor compaction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="545" width="200" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="clog" value="&lt;b&gt;clog Disk&lt;/b&gt;&lt;br&gt;Redo / commit logs&lt;br&gt;Paxos consensus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#064e3b;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="730" y="545" width="200" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ops" value="Ecosystem &amp; Ops" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#334155;verticalAlign=top;align=center;spacingTop=6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="380" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ocp" value="&lt;b&gt;OCP&lt;/b&gt; — OceanBase Cloud Platform&lt;br&gt;Deploy, monitor, backup / restore" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="410" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ntp" value="&lt;b&gt;NTP / Time Sync&lt;/b&gt;&lt;br&gt;GTS — clock skew &amp;lt; 100 ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="490" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" value="&lt;b&gt;External KMS&lt;/b&gt;&lt;br&gt;e.g. HashiCorp Vault — TDE master keys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontColor=#334155;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="570" width="320" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="app" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="tools" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="lb" target="proxy1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;" edge="1" parent="1" source="lb" target="proxy2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e5" value="Route by tablet location" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;fontSize=11;" edge="1" parent="1" source="proxy1" target="obs1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;" edge="1" parent="1" source="proxy1" target="obs2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;" edge="1" parent="1" source="proxy1" target="obs3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;" edge="1" parent="1" source="proxy2" target="obs1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;" edge="1" parent="1" source="proxy2" target="obs2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;" edge="1" parent="1" source="proxy2" target="obs3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e11" value="Fetch RS list / metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;dashed=1;fontSize=11;" edge="1" parent="1" source="proxy1" target="rootsvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#7c3aed;dashed=1;" edge="1" parent="1" source="proxy2" target="rootsvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e13" value="clog / redo — Paxos replication" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#0d9488;dashed=1;fontSize=11;" edge="1" parent="1" source="obs1" target="obs2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#0d9488;dashed=1;" edge="1" parent="1" source="obs2" target="obs3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="Paxos replication" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#0d9488;dashed=1;fontSize=11;" edge="1" parent="1" source="obs1" target="obs3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e16" value="Heartbeats / lease mgmt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d97706;dashed=1;fontSize=11;" edge="1" parent="1" source="rootsvc" target="obs1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d97706;dashed=1;" edge="1" parent="1" source="rootsvc" target="obs2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#d97706;dashed=1;" edge="1" parent="1" source="rootsvc" target="obs3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#059669;dashed=1;" edge="1" parent="1" source="obs1" target="sst">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#059669;dashed=1;" edge="1" parent="1" source="obs2" target="sst">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#059669;dashed=1;" edge="1" parent="1" source="obs3" target="clog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e22" value="Manage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;dashed=1;fontSize=11;" edge="1" parent="1" source="ocp" target="cluster">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="Time sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;dashed=1;fontSize=11;" edge="1" parent="1" source="ntp" target="obs1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;dashed=1;" edge="1" parent="1" source="ntp" target="obs2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;dashed=1;" edge="1" parent="1" source="ntp" target="obs3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="TDE keys" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#64748b;dashed=1;fontSize=11;" edge="1" parent="1" source="kms" target="obs1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
